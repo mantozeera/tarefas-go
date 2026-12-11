@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busca CEP</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #eef1f4; display: flex; justify-content: center; padding-top: 60px; margin: 0; }
+    .card { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); width: 380px; }
+    h1 { margin: 0 0 20px; font-size: 22px; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; padding: 10px; border: 1px solid #c8cdd3; border-radius: 8px; font-size: 16px; }
+    button { padding: 10px 16px; border: 0; border-radius: 8px; background: #1f6fb2; color: #fff; font-size: 16px; cursor: pointer; }
+    button:hover { background: #195c94; }
+    .resultado { margin-top: 24px; line-height: 1.8; }
+    .resultado span { color: #707781; display: inline-block; width: 90px; }
+    .erro { margin-top: 20px; padding: 12px; background: #fbe3e3; color: #a42828; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Busca CEP</h1>
+
+    <form method="GET" action="/">
+      <input type="text" name="cep" placeholder="Digite o CEP" value="{{.CEP}}" autofocus>
+      <button type="submit">Buscar</button>
+    </form>
+
+    {{if .Erro}}
+      <div class="erro">{{.Erro}}</div>
+    {{end}}
+
+    {{with .Endereco}}
+      <div class="resultado">
+        <div><span>CEP</span> {{.CEP}}</div>
+        <div><span>Rua</span> {{.Logradouro}}</div>
+        <div><span>Bairro</span> {{.Bairro}}</div>
+        <div><span>Cidade</span> {{.Cidade}} - {{.UF}}</div>
+      </div>
+    {{end}}
+  </div>
+</body>
+</html>
